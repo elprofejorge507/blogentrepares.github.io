@@ -1,0 +1,333 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
+import { getCollection } from 'astro:content';
+import FormattedDate from '../../components/FormattedDate.astro';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<BaseHead title={`Blog - ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+		<style>
+			main {
+				/* Hereda estilos de global.css para consistencia */
+			}
+			/* Estilos de la Introducción del Blog */
+			.blog-intro {
+				max-width: 900px;
+				margin: 0 auto 3rem;
+				padding: 2.5rem 1.5rem;
+				text-align: center;
+			}
+			.intro-content {
+				max-width: 800px;
+				margin: 0 auto;
+			}
+			.blog-badge {
+				display: inline-block;
+				padding: 0.4rem 1rem;
+				background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+				color: white;
+				font-size: 0.85rem;
+				font-weight: 600;
+				border-radius: 50px;
+				margin-bottom: 1.2rem;
+				letter-spacing: 0.02em;
+			}
+			.blog-title {
+				font-size: clamp(2.5rem, 6vw, 3.5rem);
+				font-weight: 800;
+				color: #0f172a;
+				margin: 0 0 0.8rem;
+				line-height: 1.1;
+			}
+			:global(html.dark) .blog-title {
+				color: #f8fafc;
+			}
+			.blog-subtitle {
+				font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+				color: #475569;
+				margin: 0 0 1.5rem;
+				line-height: 1.5;
+				font-weight: 500;
+			}
+			:global(html.dark) .blog-subtitle {
+				color: #94a3b8;
+			}
+			.blog-description {
+				font-size: 1.05rem;
+				line-height: 1.8;
+				color: #334155;
+				margin: 0 0 2.5rem;
+			}
+			:global(html.dark) .blog-description {
+				color: #cbd5e1;
+			}
+			.blog-description strong {
+				color: #1d4ed8;
+			}
+			:global(html.dark) .blog-description strong {
+				color: #60a5fa;
+			}
+			.blog-description em {
+				color: #059669;
+				font-style: normal;
+				font-weight: 600;
+			}
+			/* Sección de Beneficios */
+			.benefits-section {
+				background: linear-gradient(180deg, #f8fafc, #eff6ff);
+				border: 1px solid rgba(59, 130, 246, 0.15);
+				border-radius: 1.25rem;
+				padding: 2rem;
+				margin-top: 2rem;
+				text-align: left;
+			}
+			:global(html.dark) .benefits-section {
+				background: linear-gradient(180deg, #1e293b, #172554);
+				border-color: rgba(59, 130, 246, 0.25);
+			}
+			.benefits-title {
+				font-size: 1.4rem;
+				font-weight: 700;
+				color: #0f172a;
+				margin: 0 0 1.2rem;
+				text-align: center;
+			}
+			:global(html.dark) .benefits-title {
+				color: #f8fafc;
+			}
+			.benefits-list {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+				gap: 0.9rem;
+			}
+			.benefits-list li {
+				display: flex;
+				align-items: flex-start;
+				gap: 0.75rem;
+				font-size: 0.95rem;
+				line-height: 1.5;
+				color: #334155;
+			}
+			:global(html.dark) .benefits-list li {
+				color: #cbd5e1;
+			}
+			.benefit-icon {
+				flex-shrink: 0;
+				font-size: 1rem;
+			}
+			.benefit-text strong {
+				color: #1d4ed8;
+			}
+			:global(html.dark) .benefit-text strong {
+				color: #60a5fa;
+			}
+			.section-posts-title {
+				font-size: 1.6rem;
+				font-weight: 700;
+				color: #0f172a;
+				margin: 0 0 1.5rem;
+				padding-left: 1rem;
+				border-left: 4px solid #3b82f6;
+			}
+			:global(html.dark) .section-posts-title {
+				color: #f8fafc;
+			}
+			.posts-list {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+				gap: 2rem;
+				list-style-type: none;
+				margin: 0;
+				padding: 0;
+			}
+			.post-card {
+				background: white;
+				border-radius: 12px;
+				overflow: hidden;
+				box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+				transition: all 0.3s ease;
+				position: relative;
+				display: flex;
+				flex-direction: column;
+			}
+			:global(html.dark) .post-card {
+				background: #1f2937;
+				box-shadow: 0 4px 12px rgba(255, 255, 255, 0.05);
+			}
+			.post-card:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+			}
+			:global(html.dark) .post-card:hover {
+				box-shadow: 0 12px 24px rgba(255, 255, 255, 0.1);
+			}
+			/* Enlace principal que cubre toda la tarjeta */
+			.main-link {
+				text-decoration: none;
+				color: inherit;
+				display: flex;
+				flex-direction: column;
+				flex-grow: 1;
+				gap: 0.5rem;
+				position: relative;
+				z-index: 2;
+			}
+			.main-link:hover .title {
+				color: var(--accent);
+			}
+			:global(html.dark) .main-link:hover .title {
+				color: var(--accent);
+			}
+			.main-link::after {
+				content: '';
+				position: absolute;
+				inset: 0;
+				z-index: -1;
+			}
+			.hero-image {
+				width: 100%;
+				height: 200px;
+				object-fit: cover;
+				display: block;
+				transition: transform 0.3s ease;
+			}
+			.image-link {
+				display: block;
+				overflow: hidden;
+				width: 100%;
+			}
+			.image-link:hover .hero-image {
+				transform: scale(1.05);
+			}
+			.content {
+				padding: 1.5rem;
+				flex-grow: 1;
+				display: flex;
+				flex-direction: column;
+			}
+			.title {
+				margin: 0 0 0.5rem 0;
+				font-size: 1.5rem;
+				color: rgb(var(--black));
+				line-height: 1.2;
+				transition: color 0.3s ease;
+			}
+			:global(html.dark) .title {
+				color: #f3f4f6;
+			}
+			.date {
+				margin: 0 0 0.5rem 0;
+				color: rgb(var(--gray));
+				font-size: 0.9rem;
+			}
+			:global(html.dark) .date {
+				color: #9ca3af;
+			}
+			.description {
+				margin: 0;
+				color: rgb(var(--gray-dark));
+				line-height: 1.5;
+			}
+			:global(html.dark) .description {
+				color: #d1d5db;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<!-- Sección de Introducción del Blog -->
+			<section class="blog-intro">
+				<div class="intro-content">
+					<span class="blog-badge">Proyecto institucional MEDUCA · Panamá</span>
+					<h1 class="blog-title">CIDT</h1>
+					<p class="blog-subtitle">Donde la tecnología potencia tu práctica docente y transforma el aprendizaje de tus estudiantes</p>
+					<p class="blog-description">
+						Bienvenido al blog de <strong>Entre Pares Chiriquí</strong>, el espacio oficial del proyecto 
+						institucional de MEDUCA Panamá donde encontrarás las mejores herramientas digitales educativas, 
+						recursos tecnológicos y estrategias innovadoras para transformar tu aula.
+						<br /><br />
+						Aquí recopilamos para ti plataformas, aplicaciones y metodologías que te ayudarán a crear 
+						experiencias de aprendizaje dinámicas, interactivas y significativas. Porque creemos que la 
+						tecnología, bien utilizada, es una aliada poderosa para mejorar la educación en Chiriquí y todo Panamá.
+						<br /><br />
+						<em>Explora, aprende y sé parte del cambio educativo que nuestros estudiantes merecen.</em>
+					</p>
+					
+					<div class="benefits-section">
+						<h2 class="benefits-title">Beneficios para Docentes</h2>
+						<ul class="benefits-list">
+							<li>
+								<span class="benefit-icon">✅</span>
+								<span class="benefit-text"><strong>Acceso a herramientas gratuitas y fáciles de usar</strong> — Descubre plataformas sin costo que puedes implementar inmediatamente en tus clases</span>
+							</li>
+							<li>
+								<span class="benefit-icon">✅</span>
+								<span class="benefit-text"><strong>Mejora la interactividad en el aula</strong> — Convierte lecciones pasivas en experiencias participativas que captan la atención de tus estudiantes</span>
+							</li>
+							<li>
+								<span class="benefit-icon">✅</span>
+								<span class="benefit-text"><strong>Evaluación formativa en tiempo real</strong> — Obtén retroalimentación inmediata para ajustar tu enseñanza y acompañar el progreso de cada alumno</span>
+							</li>
+							<li>
+								<span class="benefit-icon">✅</span>
+								<span class="benefit-text"><strong>Organización y gestión docente</strong> — Optimiza tu tiempo con herramientas para planificar, organizar proyectos y colaborar con colegas</span>
+							</li>
+							<li>
+								<span class="benefit-icon">✅</span>
+								<span class="benefit-text"><strong>Gamificación del aprendizaje</strong> — Motiva a tus estudiantes con elementos de juego que hacen el aprendizaje más divertido y efectivo</span>
+							</li>
+							<li>
+								<span class="benefit-icon">✅</span>
+								<span class="benefit-text"><strong>Actualización profesional continua</strong> — Mantente al día con las últimas tendencias tecnológicas educativas de la mano de expertos</span>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<h2 class="section-posts-title">Últimos Recursos y Artículos</h2>
+				<ul class="posts-list">
+					{
+						posts.map((post) => (
+							<li class="post-card">
+								{post.data.heroImage && (
+									<a href={`/blog/${post.slug}/`} class="image-link">
+										<img 
+											width={720} 
+											height={360} 
+											src={post.data.heroImage} 
+											alt={post.data.title} 
+											class="hero-image" 
+										/>
+									</a>
+								)}
+								<a href={`/blog/${post.slug}/`} class="main-link">
+									<h4 class="title">{post.data.title}</h4>
+									<p class="date">
+										<FormattedDate date={post.data.pubDate} />
+									</p>
+									<p class="description">{post.data.description}</p>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>

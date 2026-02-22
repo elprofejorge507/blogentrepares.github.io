@@ -1,0 +1,476 @@
+/*
+  Estilos globales para Entre Pares Chiriquí - Proyecto Institucional MEDUCA Panamá
+  Basado en Bear Blog con modificaciones institucionales
+*/
+
+/* ========== VARIABLES CSS ========== */
+:root {
+	/* Colores principales */
+	--accent: #2563eb;
+	--accent-dark: #1d4ed8;
+	--accent-light: #3b82f6;
+	
+	/* Colores del esquema */
+	--black: 15, 18, 25;
+	--gray: 96, 115, 159;
+	--gray-light: 229, 233, 240;
+	--gray-dark: 34, 41, 57;
+	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
+	
+	/* Sombras */
+	--box-shadow:
+		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%), 0 16px 32px
+		rgba(var(--gray), 33%);
+
+	/* Superficie/fondo */
+	--background: linear-gradient(var(--gray-gradient)) no-repeat;
+	--surface: #ffffff;
+	
+	/* Tipografía */
+	--font-family: 'Atkinson', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ========== MODO OSCURO ========== */
+:root.dark {
+	--accent: #60a5fa;
+	--accent-dark: #3b82f6;
+	--accent-light: #93c5fd;
+	
+	--gray: 156, 163, 175;
+	--gray-light: 31, 41, 55;
+	--gray-dark: 209, 213, 219;
+	
+	--surface: #1f2937;
+	--background: linear-gradient(rgba(6, 8, 15, 0.92), #05050a) no-repeat;
+}
+
+/* ========== FUENTES ========== */
+@font-face {
+	font-family: "Atkinson";
+	src: url("/fonts/atkinson-regular.woff") format("woff");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Atkinson";
+	src: url("/fonts/atkinson-bold.woff") format("woff");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* ========== ESTILOS BASE ========== */
+body {
+	font-family: var(--font-family);
+	margin: 0;
+	padding: 0;
+	text-align: left;
+	background: var(--background);
+	background-size: cover;
+	background-position: top center;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+	color: rgb(var(--gray-dark));
+	font-size: 20px;
+	line-height: 1.7;
+	box-sizing: border-box;
+}
+
+/* Overlay de fondo para legibilidad */
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	background: var(--background);
+	z-index: -1;
+	opacity: 0.65;
+}
+
+/* Reinicio de box-sizing */
+* {
+	box-sizing: border-box;
+}
+
+/* Scroll suave */
+html {
+	scroll-behavior: smooth;
+}
+
+/* ========== CONTENIDO PRINCIPAL ========== */
+main {
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 2rem 1rem;
+	margin-top: 80px;
+}
+
+.page-title {
+	text-align: center;
+	font-size: clamp(2rem, 3vw, 3rem);
+	margin-bottom: 1rem;
+	font-weight: 700;
+}
+
+.page-intro {
+	max-width: 900px;
+	margin: 0 auto 2.5rem auto;
+	color: rgb(var(--gray-dark));
+	font-size: 1.1rem;
+	line-height: 1.7;
+	text-align: center;
+}
+
+/* ========== TIPOGRAFÍA ========== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin: 0 0 0.5rem 0;
+	color: rgb(var(--black));
+	line-height: 1.2;
+	font-weight: 700;
+}
+
+h1 {
+	font-size: 3.052em;
+}
+
+h2 {
+	font-size: 2.441em;
+}
+
+h3 {
+	font-size: 1.953em;
+}
+
+h4 {
+	font-size: 1.563em;
+}
+
+h5 {
+	font-size: 1.25em;
+}
+
+strong,
+b {
+	font-weight: 700;
+}
+
+a {
+	color: var(--accent);
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+a:hover {
+	color: var(--accent-dark);
+}
+
+p {
+	margin-bottom: 1em;
+}
+
+.prose p {
+	margin-bottom: 2em;
+}
+
+textarea {
+	width: 100%;
+	font-size: 16px;
+}
+
+input {
+	font-size: 16px;
+}
+
+table {
+	width: 100%;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+}
+
+code {
+	padding: 2px 5px;
+	background-color: rgb(var(--gray-light));
+	border-radius: 2px;
+	font-family: 'Consolas', 'Monaco', monospace;
+	font-size: 0.9em;
+}
+
+pre {
+	padding: 1.5em;
+	border-radius: 8px;
+	overflow-x: auto;
+}
+
+pre > code {
+	all: unset;
+}
+
+blockquote {
+	border-left: 4px solid var(--accent);
+	padding: 0 0 0 20px;
+	margin: 0;
+	font-size: 1.333em;
+	font-style: italic;
+	color: rgb(var(--gray));
+}
+
+hr {
+	border: none;
+	border-top: 1px solid rgb(var(--gray-light));
+}
+
+/* ========== CLASES DE UTILIDAD ========== */
+.sr-only {
+	border: 0;
+	padding: 0;
+	margin: 0;
+	position: absolute !important;
+	height: 1px;
+	width: 1px;
+	overflow: hidden;
+	clip: rect(1px 1px 1px 1px);
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Contenedor de texto centrado */
+.text-center {
+	text-align: center;
+}
+
+/* Contenedor máximo */
+.container {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 1rem;
+}
+
+/* ========== MODO OSCURO - OVERRIDES ========== */
+html.dark {
+	background-color: #111827;
+	color-scheme: dark;
+}
+
+html.dark body {
+	background: linear-gradient(rgba(6, 8, 15, 0.92), #05050a) no-repeat;
+	color: #d1d5db;
+}
+
+html.dark body::before {
+	background: linear-gradient(rgba(6, 8, 15, 0.95), #05050a) no-repeat;
+}
+
+/* Títulos en modo oscuro */
+html.dark h1, 
+html.dark h2, 
+html.dark h3, 
+html.dark h4, 
+html.dark h5, 
+html.dark h6 {
+	color: #f3f4f6;
+}
+
+html.dark a { 
+	color: var(--accent); 
+}
+
+html.dark a:hover {
+	color: var(--accent-light);
+}
+
+html.dark code { 
+	background-color: rgb(25, 28, 36); 
+	color: #d1d5db; 
+}
+
+html.dark pre { 
+	background: #071018; 
+	color: #d1d5db; 
+}
+
+html.dark blockquote {
+	border-left-color: var(--accent);
+	color: #9ca3af;
+}
+
+html.dark hr {
+	border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ========== RESPONSIVIDAD ========== */
+@media (max-width: 720px) {
+	body {
+		font-size: 18px;
+	}
+	
+	body::before {
+		opacity: 0.5;
+	}
+	
+	main {
+		padding: 1em;
+		margin-top: 70px;
+		width: 100%;
+	}
+	
+	h1 {
+		font-size: 2.2em;
+	}
+	
+	h2 {
+		font-size: 1.8em;
+	}
+	
+	h3 {
+		font-size: 1.5em;
+	}
+	
+	h4 {
+		font-size: 1.2em;
+	}
+}
+
+@media (max-width: 480px) {
+	body {
+		font-size: 16px;
+	}
+	
+	body::before {
+		opacity: 0.45;
+	}
+	
+	main {
+		padding: 0.75em;
+		margin-top: 60px;
+	}
+	
+	h1 {
+		font-size: 1.8em;
+	}
+	
+	h2 {
+		font-size: 1.4em;
+	}
+	
+	h3 {
+		font-size: 1.2em;
+	}
+	
+	table {
+		font-size: 0.9em;
+		overflow-x: auto;
+		display: block;
+	}
+	
+	pre {
+		overflow-x: auto;
+	}
+}
+
+/* ========== PREFERENCIA DE MOVIMIENTO REDUCIDO ========== */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+/* ========== BOTONES INSTITUCIONALES ========== */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.75rem 1.5rem;
+	font-size: 1rem;
+	font-weight: 600;
+	border-radius: 0.5rem;
+	border: none;
+	cursor: pointer;
+	text-decoration: none;
+	transition: all 0.2s ease;
+	font-family: inherit;
+}
+
+.btn-primary {
+	background: var(--accent);
+	color: white;
+}
+
+.btn-primary:hover {
+	background: var(--accent-dark);
+	transform: translateY(-1px);
+}
+
+.btn-secondary {
+	background: transparent;
+	color: var(--accent);
+	border: 2px solid var(--accent);
+}
+
+.btn-secondary:hover {
+	background: var(--accent);
+	color: white;
+}
+
+/* Modo oscuro para botones */
+html.dark .btn-primary {
+	background: var(--accent);
+}
+
+html.dark .btn-primary:hover {
+	background: var(--accent-light);
+}
+
+html.dark .btn-secondary {
+	color: var(--accent-light);
+	border-color: var(--accent-light);
+}
+
+html.dark .btn-secondary:hover {
+	background: var(--accent-light);
+	color: #111827;
+}
+
+/* ========== TARJETAS INSTITUCIONALES ========== */
+.card {
+	background: var(--surface);
+	border-radius: 12px;
+	padding: 1.5rem;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+	border: 1px solid rgba(var(--gray-light), 0.5);
+}
+
+.card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+html.dark .card {
+	background: #1f2937;
+	border-color: rgba(255, 255, 255, 0.08);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+html.dark .card:hover {
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
